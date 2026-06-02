@@ -72,7 +72,7 @@
 
     .container {
       width: 100%;
-      max-width: 1200px;
+      max-width: 1350px;
       z-index: 1;
     }
 
@@ -107,7 +107,7 @@
 
     @media (min-width: 900px) {
       .grid {
-        grid-template-columns: 380px 1fr;
+        grid-template-columns: 320px 1fr;
       }
     }
 
@@ -342,9 +342,14 @@
     tbody td.file-name {
       font-weight: 500;
       color: #e2e8f0;
-      max-width: 180px;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    }
+
+    /* Prevent wrapping for specific columns */
+    tbody td:nth-child(3), /* CNPJ */
+    tbody td:nth-child(5), /* Data Emissao */
+    tbody td:nth-child(6), /* Data Vencimento */
+    tbody td:nth-child(7), /* Valor Total */
+    tbody td:nth-child(8)  /* Data Upload */ {
       white-space: nowrap;
     }
 
@@ -355,6 +360,7 @@
       border-radius: 6px;
       font-size: 0.75rem;
       font-weight: 500;
+      white-space: nowrap;
     }
 
     .badge-na {
